@@ -280,7 +280,10 @@ def advance_tick(step_value, steps):
     return gr.update(value=new_val), gr.update(), True, gr.update()
 
 
-SPEED_MAP = {"Slow": 0.7, "Normal": 0.35, "Fast": 0.12}
+# Intervals include slack above the raw render+network cost so that a slow
+# tick on a resource-constrained host (e.g. a free-tier CPU) is more likely
+# to still land within the interval instead of reading as a visible pause.
+SPEED_MAP = {"Slow": 0.9, "Normal": 0.5, "Fast": 0.25}
 
 
 def set_speed(label):
