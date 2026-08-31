@@ -50,6 +50,11 @@ def base_grid_array(grid=None):
 
 
 def _new_fig():
+    # Every scrub tick / Play frame / hazard drop calls this. Without closing
+    # prior figures, matplotlib keeps every one alive in its global figure
+    # registry forever - an unbounded memory leak that crashes small
+    # (e.g. 512MB free-tier) containers after a few minutes of use.
+    plt.close("all")
     plt.rcParams["text.color"] = INK
     fig, ax = plt.subplots(figsize=(6.4, 5.0))
     fig.patch.set_facecolor(BG)
