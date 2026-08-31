@@ -379,4 +379,5 @@ app = gr.mount_gradio_app(app, track6_app.build_demo(), path="/track6", css=CUST
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="127.0.0.1", port=7860)
+    port = int(os.environ.get("PORT", 7860))
+    uvicorn.run(app, host="0.0.0.0", port=port)

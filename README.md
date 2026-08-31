@@ -1,3 +1,13 @@
+---
+title: AXIOM
+emoji: 🧠
+colorFrom: gray
+colorTo: purple
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # AXIOM
 
 Two AI agents built for an AI hackathon (Track 5 + Track 6), sharing one live "Reasoning Console" that shows every step an algorithm takes as it happens.
